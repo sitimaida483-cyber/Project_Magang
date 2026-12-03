@@ -99,7 +99,7 @@
                            value="{{ old('longitude', $pengaturan->longitude) }}" placeholder="114.590111" required>
                 </div>
 
-                <button type="submit" class="btn np-btn-primary w-100 fw-bold" style="height: 48px;">
+                <button type="submit" class="btn btn-primary w-100 fw-bold" style="height: 48px;">
                     Simpan Pengaturan
                 </button>
             </form>
