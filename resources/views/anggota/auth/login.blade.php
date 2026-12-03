@@ -237,6 +237,55 @@
             color: #1E3EA8;
         }
 
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 4px 0 16px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #CBD5E1;
+        }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid #254BD6;
+            border-radius: 9px;
+            background: #FFFFFF;
+            color: #254BD6;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-google:hover {
+            background: #F8FAFC;
+            color: #1E3EA8;
+        }
+
+        .google-icon {
+            background: conic-gradient(from -45deg, #4285F4 0 25%, #34A853 25% 50%, #FBBC05 50% 75%, #EA4335 75%);
+            background-clip: text;
+            color: transparent;
+            font-family: Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
         @media (max-width: 991.98px) {
             body.auth-page-body {
                 padding: 24px 14px;
@@ -354,12 +403,12 @@
                 <form action="{{ route('login.proses') }}" method="POST" autocomplete="on">
                     @csrf
 
-                    <!-- NRP atau Email Kedinasan -->
+                    <!-- Email Personel -->
                     <div class="mb-4">
-                        <label for="email" class="form-label">NRP atau Email Kedinasan <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control @error('email') is-invalid @enderror" 
+                        <label for="email" class="form-label">Email (Pribadi atau Kedinasan) <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control @error('email') is-invalid @enderror"
                                id="email" name="email" value="{{ old('email') }}" 
-                               placeholder="NRP (contoh: 80010001) atau Email Kedinasan" required autofocus autocomplete="username">
+                               placeholder="Masukkan email yang terdaftar" required autofocus autocomplete="username">
                     </div>
 
                     <!-- Password -->
@@ -390,6 +439,12 @@
                         Masuk ke PresTIK
                     </button>
                 </form>
+
+                <div class="auth-divider" aria-hidden="true">atau</div>
+                <a href="{{ route('login.google') }}" class="btn-google">
+                    <span class="google-icon" aria-hidden="true">G</span>
+                    Masuk dengan Google
+                </a>
 
                 <!-- Link Login Admin -->
                 <div class="mt-3 text-start">

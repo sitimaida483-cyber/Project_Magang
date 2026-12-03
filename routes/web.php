@@ -37,6 +37,8 @@ Route::get('/', function () {
 // ==========================================
 Route::get('/login', [AnggotaAuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AnggotaAuthController::class, 'login'])->name('login.proses');
+Route::get('/login/google', [AnggotaAuthController::class, 'redirectToGoogle'])->name('login.google');
+Route::get('/login/google/callback', [AnggotaAuthController::class, 'handleGoogleCallback'])->name('login.google.callback');
 Route::post('/logout', [AnggotaAuthController::class, 'logout'])->name('logout');
 
 // ==========================================

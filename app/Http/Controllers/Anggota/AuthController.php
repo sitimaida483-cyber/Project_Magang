@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
 
 /**
  * AuthController (Sisi Anggota)
@@ -33,16 +35,87 @@ class AuthController extends Controller
     }
 
     /**
+     * Mulai autentikasi personel melalui Google.
+     */
+    public function redirectToGoogle(): RedirectResponse
+    {
+        if (! $this->googleLoginIsConfigured()) {
+            return redirect()->route('login')
+                ->with('error', 'Login Google belum dikonfigurasi. Silakan gunakan email dan password.');
+        }
+
+        return Socialite::driver('google')->redirect();
+    }
+
+    /**
+     * Selesaikan autentikasi personel melalui Google.
+     */
+    public function handleGoogleCallback(Request $request): RedirectResponse
+    {
+        if (! $this->googleLoginIsConfigured()) {
+            return redirect()->route('login')
+                ->with('error', 'Login Google belum dikonfigurasi. Silakan gunakan email dan password.');
+        }
+
+        if ($request->query('error') !== null) {
+            return redirect()->route('login')
+                ->with('error', 'Proses login Google dibatalkan atau gagal. Silakan coba kembali.');
+        }
+
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (InvalidStateException) {
+            return redirect()->route('login')
+                ->with('error', 'Sesi login Google tidak valid. Silakan mulai kembali.');
+        }
+
+        $googleEmail = $googleUser->getEmail();
+
+        if (
+            ! is_string($googleEmail)
+            || ! filter_var($googleEmail, FILTER_VALIDATE_EMAIL)
+            || ($googleUser->user['email_verified'] ?? false) !== true
+        ) {
+            return redirect()->route('login')
+                ->with('error', 'Email Google tidak terverifikasi. Gunakan email Google yang terdaftar.');
+        }
+
+        $anggota = Anggota::whereRaw('LOWER(email) = ?', [Str::lower($googleEmail)])->first();
+
+        if (! $anggota) {
+            return redirect()->route('login')
+                ->with('error', 'Email Google belum terdaftar sebagai akun personel. Silakan hubungi administrator.');
+        }
+
+        if (! $anggota->isAktif()) {
+            return redirect()->route('login')
+                ->with('error', 'Status keanggotaan Anda nonaktif. Silakan hubungi administrator.');
+        }
+
+        auth('anggota')->login($anggota);
+        $request->session()->regenerate();
+        $request->session()->put('anggota_last_activity', time());
+
+        if ($anggota->wajib_ganti_password) {
+            return redirect()->route('anggota.password')
+                ->with('warning', 'Demi keamanan, Anda diwajibkan mengganti kata sandi terlebih dahulu sebelum mengakses halaman lain.');
+        }
+
+        return redirect()->intended(route('presensi.index'))
+            ->with('sukses', "Selamat datang, {$anggota->nama}! Silakan lakukan presensi kehadiran.");
+    }
+
+    /**
      * Proses autentikasi login anggota.
      */
     public function login(Request $request): RedirectResponse
     {
-        // 1. Validasi input (mendukung NRP atau Email kedinasan)
+        // 1. Validasi input email terdaftar
         $request->validate([
-            'email'    => ['required', 'string'],
+            'email'    => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
-            'email.required'    => 'NRP atau Email kedinasan wajib diisi.',
+            'email.required'    => 'Email wajib diisi.',
             'password.required' => 'Password wajib diisi.',
         ]);
 
@@ -70,10 +143,8 @@ class AuthController extends Controller
                 ->with('error', "Terlalu banyak percobaan login yang gagal. Silakan coba kembali dalam {$seconds} detik.");
         }
 
-        // 3. Cari anggota berdasarkan NRP atau Email
-        $anggota = Anggota::where('nrp', $loginIdentifier)
-            ->orWhere('email', $loginIdentifier)
-            ->first();
+        // 3. Cari anggota berdasarkan email
+        $anggota = Anggota::where('email', $loginIdentifier)->first();
 
         // 4. Verifikasi kredensial (pesan error umum untuk keamanan)
         if (! $anggota || ! Hash::check($request->password, $anggota->password)) {
@@ -88,7 +159,7 @@ class AuthController extends Controller
             ]);
 
             return back()->withInput($request->only('email'))
-                ->with('error', 'NRP/Email atau password salah.');
+                ->with('error', 'Email atau password salah.');
         }
 
         // 5. Cek keaktifan status keanggotaan
@@ -207,6 +278,13 @@ class AuthController extends Controller
         ]);
 
         return back()->with('sukses', 'Password akun Anda berhasil diperbarui.');
+    }
+
+    private function googleLoginIsConfigured(): bool
+    {
+        return filled(config('services.google.client_id'))
+            && filled(config('services.google.client_secret'))
+            && filled(config('services.google.redirect'));
     }
 }
 
