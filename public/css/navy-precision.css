@@ -524,9 +524,9 @@ body[data-design="A"] .surat-category-button:hover {
 }
 
 body[data-design="A"] .surat-category-button.is-selected {
-    border: 2px solid var(--np-primary);
-    background-color: var(--np-soft);
-    box-shadow: 0 0 0 2px rgba(37, 75, 214, 0.12);
+    border: 2px solid var(--np-primary) !important;
+    background-color: var(--np-soft) !important;
+    box-shadow: 0 0 0 2px rgba(37, 75, 214, 0.12) !important;
 }
 
 body[data-design="A"] .surat-category-button:focus-visible {
