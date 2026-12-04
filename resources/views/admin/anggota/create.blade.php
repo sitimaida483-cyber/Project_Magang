@@ -105,7 +105,7 @@
         </div>
 
         <!-- Tombol Aksi -->
-        <div class="d-flex gap-2 mt-4 pt-3 border-top" style="border-color: var(--np-line) !important;">
+        <div class="d-flex gap-2 mt-4 pt-3 border-top anggota-form-actions" style="border-color: var(--np-line) !important;">
             <button type="submit" class="btn np-btn-primary fw-bold" style="height: 48px; min-width: 160px;">
                 Tambah Anggota
             </button>

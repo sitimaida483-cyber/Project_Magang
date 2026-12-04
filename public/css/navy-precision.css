@@ -1407,6 +1407,75 @@ p.showcase-desc {
     }
 }
 
+/* Member list responsive controls */
+body[data-design="A"] .anggota-filter-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+}
+
+body[data-design="A"] .anggota-filter-actions > .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body[data-design="A"] .anggota-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+body[data-design="A"] .anggota-mobile-card {
+    width: 100%;
+    min-width: 0;
+}
+
+body[data-design="A"] .anggota-card-identity {
+    min-width: 0;
+    flex: 1 1 auto;
+    margin-right: 8px;
+}
+
+body[data-design="A"] .anggota-card-name,
+body[data-design="A"] .anggota-card-meta {
+    overflow-wrap: anywhere;
+}
+
+body[data-design="A"] .anggota-card-status {
+    flex: 0 0 auto;
+}
+
+body[data-design="A"] .anggota-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+}
+
+body[data-design="A"] .anggota-card-action {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    height: auto !important;
+    padding: 8px 6px !important;
+    font-size: 12px !important;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 1200px) {
+    body[data-design="A"] .anggota-filter-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 575.98px) {
     body[data-design="A"] .np-topbar {
         height: 60px;
@@ -1433,6 +1502,23 @@ p.showcase-desc {
 
     body[data-design="A"] .np-stat-value {
         font-size: 21px;
+    }
+
+    body[data-design="A"] .anggota-filter-row > * {
+        min-width: 0;
+    }
+
+    body[data-design="A"] .anggota-form-actions {
+        flex-direction: column;
+    }
+
+    body[data-design="A"] .anggota-form-actions > .btn {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 48px;
+        height: auto !important;
+        white-space: normal;
     }
 
     body[data-design="A"] .d-flex.flex-wrap,
@@ -1463,6 +1549,12 @@ p.showcase-desc {
     body[data-design="A"] #personelNama {
         max-width: 220px;
         overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 359.98px) {
+    body[data-design="A"] .anggota-card-actions {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

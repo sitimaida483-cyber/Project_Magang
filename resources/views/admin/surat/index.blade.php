@@ -62,7 +62,7 @@
                 <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Nama atau NRP">
             </div>
 
-            <div class="col-6 col-md-2">
+            <div class="col-12 col-sm-6 col-md-2">
                 <label class="form-label mb-1">Status</label>
                 <select name="status" class="form-select">
                     <option value="">Semua status</option>
@@ -72,7 +72,7 @@
                 </select>
             </div>
 
-            <div class="col-6 col-md-2">
+            <div class="col-12 col-sm-6 col-md-2">
                 <label class="form-label mb-1">Jenis</label>
                 <select name="jenis" class="form-select">
                     <option value="">Semua jenis</option>

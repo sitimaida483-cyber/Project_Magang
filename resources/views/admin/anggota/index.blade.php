@@ -59,7 +59,7 @@
 <!-- Filter Pencarian & Tambah Anggota -->
 <div class="np-card mb-4 p-3">
     <form action="{{ route('admin.anggota.index') }}" method="GET">
-        <div class="row g-2 align-items-end">
+        <div class="row g-2 align-items-end anggota-filter-row">
             <div class="col-12 col-md-5">
                 <label class="form-label mb-1">Cari Nama / NRP</label>
                 <input type="text" name="q" class="form-control" placeholder="Nama atau NRP" value="{{ request('q') }}">
@@ -72,11 +72,11 @@
                     <option value="nonaktif" {{ request('status') === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
                 </select>
             </div>
-            <div class="col-12 col-md-4 d-grid gap-2 d-md-flex">
-                <button type="submit" class="btn np-btn-primary flex-md-grow-1" style="height: 48px;">
+            <div class="col-12 col-md-4 anggota-filter-actions">
+                <button type="submit" class="btn np-btn-primary anggota-filter-submit">
                     Terapkan Filter
                 </button>
-                <a href="{{ route('admin.anggota.create') }}" class="btn np-btn-primary flex-shrink-0 d-inline-flex align-items-center justify-content-center text-nowrap" style="height: 48px;">
+                <a href="{{ route('admin.anggota.create') }}" class="btn np-btn-primary anggota-add-button d-inline-flex align-items-center justify-content-center">
                     Tambah Anggota
                 </a>
             </div>
@@ -86,8 +86,8 @@
 
 <!-- Daftar Anggota -->
 <div class="np-card overflow-hidden">
-    <!-- Desktop Table (>= 768px) -->
-    <div class="table-responsive d-none d-md-block">
+    <!-- Desktop Table (>= 1200px) -->
+    <div class="table-responsive d-none d-xl-block">
         <table class="table align-middle mb-0" style="border-collapse: separate; border-spacing: 0;">
             <thead style="background-color: #FAFCFE; border-bottom: 1px solid var(--np-line);">
                 <tr style="height: 48px;">
@@ -117,7 +117,7 @@
                             @endif
                         </td>
                         <td class="pe-4 py-3 text-end">
-                            <div class="d-inline-flex gap-2">
+                            <div class="anggota-table-actions">
                                 <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-detail btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;">
                                     Detail
                                 </a>
@@ -147,16 +147,16 @@
         </table>
     </div>
 
-    <!-- Mobile Card Reflow (< 768px) -->
-    <div class="d-block d-md-none p-3">
+    <!-- Responsive Card Reflow (< 1200px) -->
+    <div class="d-block d-xl-none p-3">
         @forelse($anggotaList as $anggota)
-            <div class="border rounded-3 p-3 mb-3 bg-white" style="border-color: var(--np-line) !important;">
+            <div class="anggota-mobile-card border rounded-3 p-3 mb-3 bg-white" style="border-color: var(--np-line) !important;">
                 <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div>
-                        <h6 class="fw-bold mb-1" style="color: var(--np-ink); font-size: 16px;">{{ $anggota->nama }}</h6>
-                        <div class="text-muted small font-monospace">{{ $anggota->nrp }} / {{ $anggota->unit_kerja ?? 'Bid TIK' }}</div>
+                    <div class="anggota-card-identity">
+                        <h6 class="anggota-card-name fw-bold mb-1" style="color: var(--np-ink); font-size: 16px;">{{ $anggota->nama }}</h6>
+                        <div class="anggota-card-meta text-muted small font-monospace">{{ $anggota->nrp }} / {{ $anggota->unit_kerja ?? 'Bid TIK' }}</div>
                     </div>
-                    <div>
+                    <div class="anggota-card-status">
                         @if($anggota->status === 'aktif')
                             <span class="np-badge np-badge-success">Aktif</span>
                         @else
@@ -171,29 +171,21 @@
                     </div>
                 @endif
 
-                <div class="row g-2 mt-2 pt-2 border-top" style="border-color: var(--np-line) !important;">
-                    <div class="col-6">
-                        <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-detail w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;">
-                            Detail
-                        </a>
-                    </div>
-                    <div class="col-6">
-                        <a href="{{ route('admin.anggota.edit', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-edit w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;">
-                            Edit
-                        </a>
-                    </div>
-                    <div class="col-6">
-                        <button type="button" class="btn np-btn-outline np-btn-action-reset w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px; font-size: 13px;"
+                <div class="anggota-card-actions mt-2 pt-2 border-top" style="border-color: var(--np-line) !important;">
+                    <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-detail anggota-card-action fw-bold d-flex align-items-center justify-content-center">
+                        Detail
+                    </a>
+                    <a href="{{ route('admin.anggota.edit', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-edit anggota-card-action fw-bold d-flex align-items-center justify-content-center">
+                        Edit
+                    </a>
+                    <button type="button" class="btn np-btn-outline np-btn-action-reset anggota-card-action fw-bold d-flex align-items-center justify-content-center"
                                 data-bs-toggle="modal" data-bs-target="#modalResetPassword{{ $anggota->id_anggota }}">
-                            Reset Password
-                        </button>
-                    </div>
-                    <div class="col-6">
-                        <button type="button" class="btn np-btn-danger w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;"
+                        Reset Password
+                    </button>
+                    <button type="button" class="btn np-btn-danger anggota-card-action fw-bold d-flex align-items-center justify-content-center"
                                 data-bs-toggle="modal" data-bs-target="#modalHapus{{ $anggota->id_anggota }}">
-                            Hapus
-                        </button>
-                    </div>
+                        Hapus
+                    </button>
                 </div>
             </div>
         @empty
