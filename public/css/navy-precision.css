@@ -464,6 +464,42 @@ body[data-design="A"] .np-btn-ghost:hover {
     color: var(--np-ink) !important;
 }
 
+body[data-design="A"] .np-btn-action-detail {
+    background-color: var(--np-info-soft) !important;
+    border-color: var(--np-info-line) !important;
+    color: var(--np-primary) !important;
+}
+
+body[data-design="A"] .np-btn-action-detail:hover {
+    background-color: var(--np-info-line) !important;
+    border-color: var(--np-primary) !important;
+    color: var(--np-primary-hover) !important;
+}
+
+body[data-design="A"] .np-btn-action-edit {
+    background-color: var(--np-success-soft) !important;
+    border-color: var(--np-success-line) !important;
+    color: var(--np-success) !important;
+}
+
+body[data-design="A"] .np-btn-action-edit:hover {
+    background-color: var(--np-success-line) !important;
+    border-color: var(--np-success) !important;
+    color: var(--np-success) !important;
+}
+
+body[data-design="A"] .np-btn-action-reset {
+    background-color: var(--np-warning-soft) !important;
+    border-color: var(--np-warning-line) !important;
+    color: var(--np-warning) !important;
+}
+
+body[data-design="A"] .np-btn-action-reset:hover {
+    background-color: var(--np-warning-line) !important;
+    border-color: var(--np-warning) !important;
+    color: var(--np-warning) !important;
+}
+
 body[data-design="A"] .btn-danger,
 body[data-design="A"] .btn-np-danger,
 body[data-design="A"] .np-btn-danger {

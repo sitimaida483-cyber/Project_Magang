@@ -57,4 +57,16 @@ class AnggotaResetPasswordFeedbackTest extends TestCase
             ->assertSee('resetPasswordAnggotaId = "'.$this->anggota->id_anggota.'"', false)
             ->assertDontSee('value="short"', false);
     }
+
+    public function test_member_actions_render_distinct_semantic_color_classes(): void
+    {
+        $response = $this->actingAs($this->admin, 'admin')
+            ->get(route('admin.anggota.index'));
+
+        $response->assertOk()
+            ->assertSee('np-btn-action-detail', false)
+            ->assertSee('np-btn-action-edit', false)
+            ->assertSee('np-btn-action-reset', false)
+            ->assertSee('np-btn-danger', false);
+    }
 }

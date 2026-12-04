@@ -118,13 +118,13 @@
                         </td>
                         <td class="pe-4 py-3 text-end">
                             <div class="d-inline-flex gap-2">
-                                <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;">
+                                <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-detail btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;">
                                     Detail
                                 </a>
-                                <a href="{{ route('admin.anggota.edit', $anggota->id_anggota) }}" class="btn np-btn-outline btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;">
+                                <a href="{{ route('admin.anggota.edit', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-edit btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;">
                                     Edit
                                 </a>
-                                <button type="button" class="btn np-btn-outline btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;" 
+                                <button type="button" class="btn np-btn-outline np-btn-action-reset btn-sm px-3 d-inline-flex align-items-center justify-content-center" style="height: 38px;"
                                         data-bs-toggle="modal" data-bs-target="#modalResetPassword{{ $anggota->id_anggota }}">
                                     Reset Password
                                 </button>
@@ -173,17 +173,17 @@
 
                 <div class="row g-2 mt-2 pt-2 border-top" style="border-color: var(--np-line) !important;">
                     <div class="col-6">
-                        <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;">
+                        <a href="{{ route('admin.anggota.show', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-detail w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;">
                             Detail
                         </a>
                     </div>
                     <div class="col-6">
-                        <a href="{{ route('admin.anggota.edit', $anggota->id_anggota) }}" class="btn np-btn-outline w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;">
+                        <a href="{{ route('admin.anggota.edit', $anggota->id_anggota) }}" class="btn np-btn-outline np-btn-action-edit w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px;">
                             Edit
                         </a>
                     </div>
                     <div class="col-6">
-                        <button type="button" class="btn np-btn-outline w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px; font-size: 13px;"
+                        <button type="button" class="btn np-btn-outline np-btn-action-reset w-100 fw-bold d-flex align-items-center justify-content-center" style="height: 42px; font-size: 13px;"
                                 data-bs-toggle="modal" data-bs-target="#modalResetPassword{{ $anggota->id_anggota }}">
                             Reset Password
                         </button>
