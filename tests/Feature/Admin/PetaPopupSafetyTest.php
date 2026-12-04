@@ -40,4 +40,24 @@ class PetaPopupSafetyTest extends TestCase
             ->assertSee('escapeHtml(namaKantor)', false)
             ->assertSee('escapeHtml(p.nama)', false);
     }
+
+    public function test_map_stat_cards_are_buttons_with_an_active_default_filter(): void
+    {
+        $admin = Admin::create([
+            'username' => 'admin_peta_cards',
+            'password' => Hash::make('Password123!'),
+            'nama' => 'Admin Penguji',
+        ]);
+
+        $response = $this->actingAs($admin, 'admin')
+            ->get(route('admin.peta.index'));
+
+        $response->assertOk()
+            ->assertSee('data-map-filter="all" aria-pressed="true"', false)
+            ->assertSee('data-map-filter="on-time" aria-pressed="false"', false)
+            ->assertSee('data-map-filter="late" aria-pressed="false"', false)
+            ->assertSee('data-map-filter="pulang" aria-pressed="false"', false)
+            ->assertSee('statCards.forEach(card =>', false)
+            ->assertSee('applyMapFilter(card.dataset.mapFilter)', false);
+    }
 }

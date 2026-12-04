@@ -45,28 +45,28 @@
 <!-- 4 Stat Cards -->
 <div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
     <div class="col">
-        <div class="np-stat-card">
+        <button type="button" class="np-stat-card np-stat-card-action is-selected" data-map-filter="all" aria-pressed="true">
             <span class="np-stat-label">Total Titik</span>
             <span class="np-stat-value text-primary">{{ $totalTitik ?? 0 }}</span>
-        </div>
+        </button>
     </div>
     <div class="col">
-        <div class="np-stat-card">
+        <button type="button" class="np-stat-card np-stat-card-action" data-map-filter="on-time" aria-pressed="false">
             <span class="np-stat-label">Tepat Waktu</span>
             <span class="np-stat-value text-primary">{{ max(0, ($totalMasuk ?? 0) - ($totalTerlambat ?? 0)) }}</span>
-        </div>
+        </button>
     </div>
     <div class="col">
-        <div class="np-stat-card">
+        <button type="button" class="np-stat-card np-stat-card-action" data-map-filter="late" aria-pressed="false">
             <span class="np-stat-label">Terlambat</span>
             <span class="np-stat-value text-primary">{{ $totalTerlambat ?? 0 }}</span>
-        </div>
+        </button>
     </div>
     <div class="col">
-        <div class="np-stat-card">
+        <button type="button" class="np-stat-card np-stat-card-action" data-map-filter="pulang" aria-pressed="false">
             <span class="np-stat-label">Pulang</span>
             <span class="np-stat-value text-primary">{{ $totalPulang ?? 0 }}</span>
-        </div>
+        </button>
     </div>
 </div>
 
@@ -226,6 +226,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const markersGroup = L.featureGroup();
     markersGroup.addLayer(officeMarker);
+    const attendanceMarkers = [];
+    const statCards = document.querySelectorAll('[data-map-filter]');
 
     // Marker Presensi
     dataPresensi.forEach(p => {
@@ -263,6 +265,34 @@ document.addEventListener('DOMContentLoaded', function () {
         marker.bindPopup(popupHtml);
         marker.addTo(map);
         markersGroup.addLayer(marker);
+        attendanceMarkers.push({ marker, presensi: p });
+    });
+
+    function applyMapFilter(filter) {
+        statCards.forEach(card => {
+            const isSelected = card.dataset.mapFilter === filter;
+            card.classList.toggle('is-selected', isSelected);
+            card.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        attendanceMarkers.forEach(({ marker, presensi }) => {
+            const isVisible = filter === 'all'
+                || (filter === 'on-time' && presensi.jenis_presensi === 'masuk' && presensi.status_kehadiran !== 'terlambat')
+                || (filter === 'late' && presensi.status_kehadiran === 'terlambat')
+                || (filter === 'pulang' && presensi.jenis_presensi === 'pulang');
+
+            if (isVisible) {
+                marker.addTo(map);
+            } else {
+                map.removeLayer(marker);
+            }
+        });
+    }
+
+    statCards.forEach(card => {
+        card.addEventListener('click', function () {
+            applyMapFilter(card.dataset.mapFilter);
+        });
     });
 
     document.getElementById('btnFokusKantor')?.addEventListener('click', function () {

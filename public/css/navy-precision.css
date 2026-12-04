@@ -213,6 +213,13 @@ body[data-design="A"] .np-stat-card-action {
     text-decoration: none;
 }
 
+body[data-design="A"] button.np-stat-card-action {
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 body[data-design="A"] .np-stat-card-action:hover {
     border-color: #93B4FF;
     transform: translateY(-1px);
