@@ -69,4 +69,14 @@ class AnggotaResetPasswordFeedbackTest extends TestCase
             ->assertSee('np-btn-action-reset', false)
             ->assertSee('np-btn-danger', false);
     }
+
+    public function test_member_filters_stack_on_mobile_and_remain_inline_on_desktop(): void
+    {
+        $response = $this->actingAs($this->admin, 'admin')
+            ->get(route('admin.anggota.index'));
+
+        $response->assertOk()
+            ->assertSee('col-12 col-md-3', false)
+            ->assertSee('col-12 col-md-4 d-grid gap-2 d-md-flex', false);
+    }
 }

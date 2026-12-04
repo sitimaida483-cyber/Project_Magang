@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Portal Personel') - PresTIK Bidtik Polda Kalsel</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bidtik.svg') }}?v={{ file_exists(public_path('images/logo-bidtik.svg')) ? filemtime(public_path('images/logo-bidtik.svg')) : time() }}">
@@ -25,6 +25,12 @@
 
     <!-- Sidebar Personel (Pilihan A: 248px) -->
     <nav id="sidebar">
+        <div class="d-flex align-items-center justify-content-between p-3 border-bottom border-secondary border-opacity-25 d-lg-none">
+            <span class="text-white fw-bold">Menu Navigasi</span>
+            <button class="btn btn-sm text-white-50 p-1" id="sidebarCloseBtn" aria-label="Tutup Menu">
+                <i class="bi bi-x-lg fs-5"></i>
+            </button>
+        </div>
         <a href="{{ route('presensi.index') }}" class="sidebar-brand">
             <img src="{{ asset('images/logo-bidtik.svg') }}?v={{ file_exists(public_path('images/logo-bidtik.svg')) ? filemtime(public_path('images/logo-bidtik.svg')) : time() }}" 
                  alt="Logo PresTIK Polda Kalsel" style="width: 38px; height: 38px; object-fit: contain;">
@@ -154,6 +160,7 @@
         // Sidebar Toggle & Mobile Drawer Control
         const sidebarEl = document.getElementById('sidebar');
         const toggleBtn = document.getElementById('sidebarToggle');
+        const closeBtn = document.getElementById('sidebarCloseBtn');
         const backdropEl = document.getElementById('drawerBackdrop');
 
         function toggleSidebar() {
@@ -164,6 +171,7 @@
         }
 
         toggleBtn?.addEventListener('click', toggleSidebar);
+        closeBtn?.addEventListener('click', toggleSidebar);
         backdropEl?.addEventListener('click', toggleSidebar);
 
         document.addEventListener('keydown', function(e) {

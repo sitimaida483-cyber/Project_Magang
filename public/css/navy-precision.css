@@ -1295,6 +1295,177 @@ p.showcase-desc {
     }
 }
 
+/* Responsive reflow for phones and small tablets */
+@media (max-width: 991.98px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body[data-design="A"] .np-topbar {
+        min-width: 0;
+        height: 64px;
+        padding: 0 12px;
+    }
+
+    body[data-design="A"] .np-topbar-right {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    body[data-design="A"] #digitalClock {
+        max-width: 100px;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    body[data-design="A"] .np-content-wrapper {
+        min-width: 0;
+        padding: 16px 12px 32px;
+    }
+
+    body[data-design="A"] h1,
+    body[data-design="A"] .h1-navy {
+        font-size: 22px !important;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    body[data-design="A"] .subtitle-navy {
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+
+    body[data-design="A"] .np-card,
+    body[data-design="A"] .card.np-card {
+        min-width: 0;
+        border-radius: 10px;
+    }
+
+    body[data-design="A"] .np-stat-card {
+        min-height: 92px;
+        padding: 12px;
+    }
+
+    body[data-design="A"] .np-stat-label {
+        min-height: 34px;
+        font-size: 11.5px;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    body[data-design="A"] .np-stat-value {
+        font-size: 24px;
+    }
+
+    body[data-design="A"] .row.g-3,
+    body[data-design="A"] .row.g-4,
+    body[data-design="A"] .row.g-2 {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    body[data-design="A"] .row.g-3 > *,
+    body[data-design="A"] .row.g-4 > *,
+    body[data-design="A"] .row.g-2 > * {
+        padding-right: calc(var(--bs-gutter-x) * .25);
+        padding-left: calc(var(--bs-gutter-x) * .25);
+    }
+
+    body[data-design="A"] .form-control,
+    body[data-design="A"] .form-select {
+        min-height: 44px;
+        width: 100%;
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    body[data-design="A"] .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    body[data-design="A"] .np-bottom-nav {
+        height: 64px;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body[data-design="A"] #main-content {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 16px);
+    }
+
+    body[data-design="A"] #sidebar {
+        width: min(278px, 84vw);
+        overflow-y: auto;
+    }
+
+    body[data-design="A"] .np-drawer-backdrop {
+        z-index: 1025;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body[data-design="A"] .np-topbar {
+        height: 60px;
+    }
+
+    body[data-design="A"] .np-topbar-right #digitalClock {
+        display: none;
+    }
+
+    body[data-design="A"] .np-content-wrapper {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    body[data-design="A"] .np-stat-card {
+        min-height: 84px;
+        padding: 10px 8px;
+    }
+
+    body[data-design="A"] .np-stat-label {
+        min-height: 32px;
+        font-size: 10.5px;
+    }
+
+    body[data-design="A"] .np-stat-value {
+        font-size: 21px;
+    }
+
+    body[data-design="A"] .d-flex.flex-wrap,
+    body[data-design="A"] .d-flex.justify-content-between {
+        min-width: 0;
+    }
+
+    body[data-design="A"] .modal-dialog {
+        margin: 10px;
+    }
+
+    body[data-design="A"] .modal-body,
+    body[data-design="A"] .modal-header,
+    body[data-design="A"] .modal-footer {
+        padding: 16px;
+    }
+
+    body[data-design="A"] .jenis-presensi-btn {
+        min-height: 44px !important;
+        font-size: 13px;
+        padding: 8px 6px !important;
+    }
+
+    body[data-design="A"] #identityCard .card-body {
+        padding: 12px !important;
+    }
+
+    body[data-design="A"] #personelNama {
+        max-width: 220px;
+        overflow-wrap: anywhere;
+    }
+}
+
 
 /* Radio Presensi Buttons (Pilihan A: Navy Precision Page 5) */
 body[data-design="A"] .btn-check:checked + label.jenis-presensi-btn {

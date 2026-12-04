@@ -64,7 +64,7 @@
                 <label class="form-label mb-1">Cari Nama / NRP</label>
                 <input type="text" name="q" class="form-control" placeholder="Nama atau NRP" value="{{ request('q') }}">
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-12 col-md-3">
                 <label class="form-label mb-1">Status</label>
                 <select name="status" class="form-select">
                     <option value="">Semua status</option>
@@ -72,11 +72,11 @@
                     <option value="nonaktif" {{ request('status') === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
                 </select>
             </div>
-            <div class="col-6 col-md-4 d-flex gap-2">
-                <button type="submit" class="btn np-btn-primary flex-grow-1" style="height: 48px;">
+            <div class="col-12 col-md-4 d-grid gap-2 d-md-flex">
+                <button type="submit" class="btn np-btn-primary flex-md-grow-1" style="height: 48px;">
                     Terapkan Filter
                 </button>
-                <a href="{{ route('admin.anggota.create') }}" class="btn np-btn-primary flex-shrink-0 d-inline-flex align-items-center justify-content-center" style="height: 48px;">
+                <a href="{{ route('admin.anggota.create') }}" class="btn np-btn-primary flex-shrink-0 d-inline-flex align-items-center justify-content-center text-nowrap" style="height: 48px;">
                     Tambah Anggota
                 </a>
             </div>
