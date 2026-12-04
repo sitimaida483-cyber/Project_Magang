@@ -48,7 +48,7 @@
                     </li>
                     <li class="d-flex align-items-start gap-2">
                         <i class="bi bi-check-circle-fill text-primary mt-1 flex-shrink-0"></i>
-                        <span>Dilarang memuat <strong>nama lengkap</strong>, <strong>nomor NRP</strong>, atau <strong>email</strong> kedinasan Anda.</span>
+                        <span>Dilarang memuat <strong>nama lengkap</strong>, <strong>nomor NRP</strong>, atau <strong>email</strong> Anda.</span>
                     </li>
                     <li class="d-flex align-items-start gap-2">
                         <i class="bi bi-check-circle-fill text-primary mt-1 flex-shrink-0"></i>

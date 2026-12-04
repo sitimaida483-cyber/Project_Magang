@@ -160,7 +160,17 @@
             icon: officeIcon
         }).addTo(map);
 
-        marker.bindPopup(`<strong>${namaLokasiInput.value || 'Pusat Kantor'}</strong><br>Titik Koordinat Presensi`).openPopup();
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[character]);
+        }
+
+        marker.bindPopup(`<strong>${escapeHtml(namaLokasiInput.value || 'Pusat Kantor')}</strong><br>Titik Koordinat Presensi`).openPopup();
 
         // Circle Radius Geofence
         const circle = L.circle([defaultLat, defaultLng], {
@@ -181,7 +191,7 @@
             marker.setLatLng([formattedLat, formattedLng]);
             circle.setLatLng([formattedLat, formattedLng]);
 
-            marker.getPopup().setContent(`<strong>${namaLokasiInput.value || 'Pusat Kantor'}</strong><br>Lat: ${formattedLat}<br>Lng: ${formattedLng}`);
+            marker.getPopup().setContent(`<strong>${escapeHtml(namaLokasiInput.value || 'Pusat Kantor')}</strong><br>Lat: ${formattedLat}<br>Lng: ${formattedLng}`);
         }
 
         marker.on('dragend', function(e) {
@@ -201,7 +211,7 @@
         });
 
         namaLokasiInput.addEventListener('input', function() {
-            marker.getPopup().setContent(`<strong>${this.value || 'Pusat Kantor'}</strong><br>Lat: ${latInput.value}<br>Lng: ${lngInput.value}`);
+            marker.getPopup().setContent(`<strong>${escapeHtml(this.value || 'Pusat Kantor')}</strong><br>Lat: ${latInput.value}<br>Lng: ${lngInput.value}`);
         });
 
         function handleManualCoordinateInput() {
@@ -211,7 +221,7 @@
                 marker.setLatLng([lat, lng]);
                 circle.setLatLng([lat, lng]);
                 map.panTo([lat, lng]);
-                marker.getPopup().setContent(`<strong>${namaLokasiInput.value || 'Pusat Kantor'}</strong><br>Lat: ${lat}<br>Lng: ${lng}`);
+                marker.getPopup().setContent(`<strong>${escapeHtml(namaLokasiInput.value || 'Pusat Kantor')}</strong><br>Lat: ${lat}<br>Lng: ${lng}`);
             }
         }
         latInput.addEventListener('input', handleManualCoordinateInput);

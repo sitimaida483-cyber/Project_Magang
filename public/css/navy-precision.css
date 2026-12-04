@@ -351,7 +351,8 @@ body[data-design="A"] .form-check-label {
 
 /* Buttons */
 body[data-design="A"] .btn-primary,
-body[data-design="A"] .btn-np-primary {
+body[data-design="A"] .btn-np-primary,
+body[data-design="A"] .np-btn-primary {
     background-color: var(--np-primary) !important;
     border: 1px solid var(--np-primary) !important;
     color: #FFFFFF !important;
@@ -371,7 +372,8 @@ body[data-design="A"] .btn-np-primary {
 
 @media (min-width: 1200px) {
     body[data-design="A"] .btn-primary,
-    body[data-design="A"] .btn-np-primary {
+    body[data-design="A"] .btn-np-primary,
+    body[data-design="A"] .np-btn-primary {
         font-size: 15px;
         min-height: 52px;
         padding: 12px 24px;
@@ -379,20 +381,24 @@ body[data-design="A"] .btn-np-primary {
 }
 
 body[data-design="A"] .btn-primary:hover,
-body[data-design="A"] .btn-np-primary:hover {
+body[data-design="A"] .btn-np-primary:hover,
+body[data-design="A"] .np-btn-primary:hover {
     background-color: var(--np-primary-hover) !important;
     border-color: var(--np-primary-hover) !important;
     color: #FFFFFF !important;
 }
 
 body[data-design="A"] .btn-primary:active,
-body[data-design="A"] .btn-np-primary:active {
+body[data-design="A"] .btn-np-primary:active,
+body[data-design="A"] .np-btn-primary:active {
     background-color: var(--np-primary-active) !important;
     border-color: var(--np-primary-active) !important;
 }
 
 body[data-design="A"] .btn-outline-secondary,
-body[data-design="A"] .btn-np-outline {
+body[data-design="A"] .btn-np-outline,
+body[data-design="A"] .np-btn-outline,
+body[data-design="A"] .np-btn-ghost {
     background-color: #FFFFFF !important;
     border: 1px solid var(--np-line) !important;
     color: var(--np-ink) !important;
@@ -412,7 +418,9 @@ body[data-design="A"] .btn-np-outline {
 
 @media (min-width: 1200px) {
     body[data-design="A"] .btn-outline-secondary,
-    body[data-design="A"] .btn-np-outline {
+    body[data-design="A"] .btn-np-outline,
+    body[data-design="A"] .np-btn-outline,
+    body[data-design="A"] .np-btn-ghost {
         font-size: 15px;
         min-height: 52px;
         padding: 12px 24px;
@@ -420,14 +428,17 @@ body[data-design="A"] .btn-np-outline {
 }
 
 body[data-design="A"] .btn-outline-secondary:hover,
-body[data-design="A"] .btn-np-outline:hover {
+body[data-design="A"] .btn-np-outline:hover,
+body[data-design="A"] .np-btn-outline:hover,
+body[data-design="A"] .np-btn-ghost:hover {
     background-color: var(--np-bg) !important;
     border-color: #CBD5E1 !important;
     color: var(--np-ink) !important;
 }
 
 body[data-design="A"] .btn-danger,
-body[data-design="A"] .btn-np-danger {
+body[data-design="A"] .btn-np-danger,
+body[data-design="A"] .np-btn-danger {
     background-color: var(--np-danger) !important;
     border: 1px solid var(--np-danger) !important;
     color: #FFFFFF !important;
@@ -447,7 +458,8 @@ body[data-design="A"] .btn-np-danger {
 
 @media (min-width: 1200px) {
     body[data-design="A"] .btn-danger,
-    body[data-design="A"] .btn-np-danger {
+    body[data-design="A"] .btn-np-danger,
+    body[data-design="A"] .np-btn-danger {
         font-size: 15px;
         min-height: 52px;
         padding: 12px 24px;
@@ -455,7 +467,8 @@ body[data-design="A"] .btn-np-danger {
 }
 
 body[data-design="A"] .btn-danger:hover,
-body[data-design="A"] .btn-np-danger:hover {
+body[data-design="A"] .btn-np-danger:hover,
+body[data-design="A"] .np-btn-danger:hover {
     background-color: #B91C1C !important;
     border-color: #B91C1C !important;
 }
@@ -466,23 +479,55 @@ body[data-design="A"] .btn-sm {
     font-size: 13.5px !important;
 }
 
+body[data-design="A"] .surat-category-button {
+    width: 100%;
+    text-align: left;
+    color: var(--np-ink);
+    background-color: var(--np-surface);
+    border: 1px solid var(--np-line);
+    border-radius: var(--np-radius-card);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-design="A"] .surat-category-button:hover {
+    border-color: #93B4FF;
+    background-color: #F8FAFF;
+}
+
+body[data-design="A"] .surat-category-button.is-selected {
+    border: 2px solid var(--np-primary);
+    background-color: var(--np-soft);
+    box-shadow: 0 0 0 2px rgba(37, 75, 214, 0.12);
+}
+
+body[data-design="A"] .surat-category-button:focus-visible {
+    outline: 3px solid rgba(37, 75, 214, 0.35);
+    outline-offset: 2px;
+}
+
 /* Badges & Status */
-body[data-design="A"] .badge {
+body[data-design="A"] .badge,
+body[data-design="A"] .np-badge {
     border-radius: var(--np-radius-badge) !important;
     font-size: 12.5px;
     font-weight: 700;
     padding: 5px 12px;
     letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
 }
 
 @media (min-width: 1200px) {
-    body[data-design="A"] .badge {
+    body[data-design="A"] .badge,
+    body[data-design="A"] .np-badge {
         font-size: 13px;
         padding: 6px 13px;
     }
 }
 
 body[data-design="A"] .badge-np-success,
+body[data-design="A"] .np-badge-success,
 body[data-design="A"] .badge.bg-success {
     background-color: var(--np-success-soft) !important;
     color: var(--np-success) !important;
@@ -490,6 +535,7 @@ body[data-design="A"] .badge.bg-success {
 }
 
 body[data-design="A"] .badge-np-danger,
+body[data-design="A"] .np-badge-danger,
 body[data-design="A"] .badge.bg-danger {
     background-color: var(--np-danger-soft) !important;
     color: var(--np-danger) !important;
@@ -497,6 +543,7 @@ body[data-design="A"] .badge.bg-danger {
 }
 
 body[data-design="A"] .badge-np-warning,
+body[data-design="A"] .np-badge-warning,
 body[data-design="A"] .badge.bg-warning {
     background-color: var(--np-warning-soft) !important;
     color: var(--np-warning) !important;
@@ -504,10 +551,17 @@ body[data-design="A"] .badge.bg-warning {
 }
 
 body[data-design="A"] .badge-np-info,
+body[data-design="A"] .np-badge-info,
 body[data-design="A"] .badge.bg-primary {
     background-color: var(--np-soft) !important;
     color: var(--np-primary) !important;
     border: 1px solid #BFDBFE !important;
+}
+
+body[data-design="A"] .np-badge-muted {
+    background-color: var(--np-bg) !important;
+    color: var(--np-muted) !important;
+    border: 1px solid var(--np-line) !important;
 }
 
 /* Tables (Desktop & Card Reflow) */

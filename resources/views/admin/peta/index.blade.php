@@ -188,9 +188,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const kantorLat = {{ !empty($pengaturan->latitude) ? (float)$pengaturan->latitude : -3.3194 }};
     const kantorLng = {{ !empty($pengaturan->longitude) ? (float)$pengaturan->longitude : 114.5908 }};
     const radiusMeter = {{ !empty($pengaturan->radius_meter) ? (int)$pengaturan->radius_meter : 100 }};
-    const namaKantor = @json($pengaturan->nama_kantor ?? 'Kantor Bidtik Polda Kalsel');
+    const namaKantor = @json($pengaturan->nama_lokasi ?? 'Kantor Bidtik Polda Kalsel');
 
     const dataPresensi = @json($dataPresensiList);
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[character]);
 
     const map = L.map('mapPresensi').setView([kantorLat, kantorLng], 15);
 
@@ -202,13 +209,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Marker Kantor
     const officeIcon = L.divIcon({
         className: 'custom-pin-wrapper',
-        html: `<div class="custom-pin pin-office" title="${namaKantor}"></div>`,
+        html: `<div class="custom-pin pin-office" title="${escapeHtml(namaKantor)}"></div>`,
         iconSize: [20, 20],
         iconAnchor: [10, 10]
     });
 
     const officeMarker = L.marker([kantorLat, kantorLng], { icon: officeIcon }).addTo(map);
-    officeMarker.bindPopup(`<strong>${namaKantor}</strong><br>Radius: ${radiusMeter} m`);
+    officeMarker.bindPopup(`<strong>${escapeHtml(namaKantor)}</strong><br>Radius: ${radiusMeter} m`);
 
     L.circle([kantorLat, kantorLng], {
         color: '#254BD6',
@@ -244,10 +251,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const popupHtml = `
             <div style="min-width: 180px; padding: 4px;">
-                <div class="fw-bold text-dark fs-6 mb-1">${p.nama}</div>
-                <div class="text-secondary small mb-2 text-capitalize">${p.jenis_presensi} / ${p.waktu} WITA</div>
+                <div class="fw-bold text-dark fs-6 mb-1">${escapeHtml(p.nama)}</div>
+                <div class="text-secondary small mb-2 text-capitalize">${escapeHtml(p.jenis_presensi)} / ${escapeHtml(p.waktu)} WITA</div>
                 <div class="mb-2">${statusBadge}</div>
-                <a href="${p.detail_url}" class="fw-bold text-decoration-none" style="font-size: 13px; color: var(--np-primary);">
+                <a href="${escapeHtml(p.detail_url)}" class="fw-bold text-decoration-none" style="font-size: 13px; color: var(--np-primary);">
                     Lihat Detail Presensi
                 </a>
             </div>

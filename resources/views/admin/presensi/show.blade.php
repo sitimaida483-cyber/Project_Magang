@@ -188,12 +188,23 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const presensiLat = parseFloat("{{ $presensi->latitude }}");
-        const presensiLng = parseFloat("{{ $presensi->longitude }}");
+        const presensiLat = @json((float) $presensi->latitude);
+        const presensiLng = @json((float) $presensi->longitude);
 
-        const kantorLat = parseFloat("{{ $pengaturan->latitude ?? -3.3194000 }}");
-        const kantorLng = parseFloat("{{ $pengaturan->longitude ?? 114.5925000 }}");
-        const radiusKantor = parseInt("{{ $pengaturan->radius_meter ?? 100 }}");
+        const kantorLat = @json((float) ($pengaturan->latitude ?? -3.3194000));
+        const kantorLng = @json((float) ($pengaturan->longitude ?? 114.5925000));
+        const radiusKantor = @json((int) ($pengaturan->radius_meter ?? 100));
+        const namaPersonel = @json($presensi->anggota->nama ?? 'Personel');
+        const jenisPresensi = @json(strtoupper($presensi->jenis_presensi));
+        const waktuPresensi = @json($presensi->waktu);
+        const namaLokasi = @json($pengaturan->nama_lokasi ?? 'Bidtik Polda Kalsel');
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[character]);
 
         const map = L.map('mapDetail').setView([presensiLat, presensiLng], 16);
 
@@ -204,9 +215,9 @@
 
         const personelMarker = L.marker([presensiLat, presensiLng]).addTo(map);
         personelMarker.bindPopup(`
-            <strong>{{ $presensi->anggota->nama ?? 'Personel' }}</strong><br>
-            Jenis: {{ strtoupper($presensi->jenis_presensi) }}<br>
-            Waktu: {{ $presensi->waktu }} WITA
+            <strong>${escapeHtml(namaPersonel)}</strong><br>
+            Jenis: ${escapeHtml(jenisPresensi)}<br>
+            Waktu: ${escapeHtml(waktuPresensi)} WITA
         `).openPopup();
 
         const kantorMarker = L.circleMarker([kantorLat, kantorLng], {
@@ -215,7 +226,7 @@
             fillColor: '#254BD6',
             fillOpacity: 1
         }).addTo(map);
-        kantorMarker.bindPopup('<strong>Kantor {{ $pengaturan->nama_lokasi ?? 'Bidtik Polda Kalsel' }}</strong>');
+        kantorMarker.bindPopup(`<strong>Kantor ${escapeHtml(namaLokasi)}</strong>`);
 
         L.circle([kantorLat, kantorLng], {
             color: '#254BD6',

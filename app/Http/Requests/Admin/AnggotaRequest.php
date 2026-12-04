@@ -65,7 +65,7 @@ class AnggotaRequest extends FormRequest
             'nrp.unique'          => 'NRP ini sudah terdaftar untuk anggota lain.',
             'nrp.max'             => 'NRP maksimal 50 karakter.',
             'nama.required'       => 'Nama lengkap anggota wajib diisi.',
-            'email.required'      => 'Email kedinasan anggota wajib diisi.',
+            'email.required'      => 'Email anggota wajib diisi.',
             'email.email'         => 'Format email tidak valid.',
             'email.unique'        => 'Email ini sudah digunakan oleh anggota lain.',
             'password.required'      => 'Password akun anggota wajib diisi.',

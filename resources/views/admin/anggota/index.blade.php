@@ -22,6 +22,11 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 @endif
+@if($errors->has('password'))
+    <div class="alert alert-danger mb-4 border-0" role="alert" style="background-color: var(--np-danger-soft); color: var(--np-danger); border-left: 4px solid var(--np-danger) !important; border-radius: 8px;">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ $errors->first('password') }}
+    </div>
+@endif
 
 <!-- 3 Kartu Statistik -->
 <div class="row g-3 mb-4">
@@ -222,6 +227,7 @@
                 <form action="{{ route('admin.anggota.reset_password', $anggota->id_anggota) }}" method="POST">
                     @csrf
                     @method('PUT')
+                    <input type="hidden" name="reset_password_anggota_id" value="{{ $anggota->id_anggota }}">
                     <div class="p-4">
                         <h2 class="h2-navy mb-1" style="font-size: 20px;">Reset Password Personel</h2>
                         <p class="subtitle-navy mb-4 font-monospace" style="font-size: 13px;">{{ $anggota->nama }} / NRP {{ $anggota->nrp }}</p>
@@ -241,11 +247,14 @@
                         <div class="mb-4">
                             <label class="form-label mb-1">Password Baru *</label>
                             <div class="position-relative">
-                                <input type="password" name="password" class="form-control pe-5" placeholder="Minimal 10 karakter campuran" required minlength="10" maxlength="128">
+                                <input type="password" name="password" class="form-control pe-5 {{ $errors->has('password') && (string) old('reset_password_anggota_id') === (string) $anggota->id_anggota ? 'is-invalid' : '' }}" placeholder="Minimal 10 karakter campuran" required minlength="10" maxlength="128" aria-invalid="{{ $errors->has('password') && (string) old('reset_password_anggota_id') === (string) $anggota->id_anggota ? 'true' : 'false' }}">
                                 <button type="button" class="btn-toggle-pwd" title="Lihat/Sembunyikan password">
                                     <i class="bi bi-eye"></i>
                                 </button>
                             </div>
+                            @if($errors->has('password') && (string) old('reset_password_anggota_id') === (string) $anggota->id_anggota)
+                                <div class="invalid-feedback d-block">{{ $errors->first('password') }}</div>
+                            @endif
                             <small class="text-muted" style="font-size: 12px;">Wajib huruf besar, kecil, angka, dan tidak memuat identitas personel.</small>
                         </div>
 
@@ -350,6 +359,14 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    const resetPasswordAnggotaId = @json(old('reset_password_anggota_id'));
+    if (resetPasswordAnggotaId) {
+        const modalElement = document.getElementById(`modalResetPassword${resetPasswordAnggotaId}`);
+        if (modalElement) {
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+    }
 });
 </script>
 @endsection

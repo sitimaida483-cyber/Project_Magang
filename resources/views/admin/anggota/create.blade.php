@@ -77,12 +77,13 @@
                     </select>
                 </div>
 
-                <!-- Email Kedinasan -->
+                <!-- Email untuk Login -->
                 <div class="mb-3">
-                    <label for="email" class="form-label mb-1">Email Kedinasan *</label>
+                    <label for="email" class="form-label mb-1">Email (Pribadi atau Kedinasan) *</label>
                     <input type="email" class="form-control @error('email') is-invalid @enderror" 
                            id="email" name="email" value="{{ old('email') }}" 
-                           placeholder="ahmad@contoh.test" required>
+                           placeholder="nama@gmail.com" required>
+                    <small class="text-muted">Gunakan alamat email yang akan dipakai personel untuk login.</small>
                 </div>
 
                 <!-- Jabatan -->

@@ -181,13 +181,26 @@ class PengamananSandiTest extends TestCase
         // Logout Admin
         $this->post(route('admin.logout'));
 
-        // Login Personel
+        $this->anggota->update(['email' => 'surya.pratama@gmail.com']);
+
+        // Login Personel menggunakan email pribadi
         $resAnggota = $this->post(route('login.proses'), [
-            'email'    => '80010088',
+            'email'    => 'surya.pratama@gmail.com',
             'password' => 'SuryaBukanSandi1#',
         ]);
         $resAnggota->assertRedirect(route('presensi.index'));
         $this->assertAuthenticatedAs($this->anggota, 'anggota');
+    }
+
+    public function test_personel_tidak_dapat_login_dengan_nrp(): void
+    {
+        $response = $this->post(route('login.proses'), [
+            'email'    => '80010088',
+            'password' => 'SuryaBukanSandi1#',
+        ]);
+
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest('anggota');
     }
 
     /**

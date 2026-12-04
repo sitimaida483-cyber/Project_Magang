@@ -252,7 +252,7 @@
         lat: parseFloat("{{ $pengaturan->latitude ?? -3.3194000 }}"),
         lng: parseFloat("{{ $pengaturan->longitude ?? 114.5925000 }}"),
         radius: parseInt("{{ $pengaturan->radius_meter ?? 100 }}"),
-        nama: "{{ $pengaturan->nama_lokasi ?? 'Bidtik Polda Kalsel' }}"
+        nama: @json($pengaturan->nama_lokasi ?? 'Bidtik Polda Kalsel')
     };
 
     // Global State
@@ -884,7 +884,7 @@
         hideAlert();
 
         const nrpInput = document.getElementById('nrp');
-        const nrp = nrpInput ? nrpInput.value.trim() : '{{ $anggota->nrp }}';
+        const nrp = nrpInput ? nrpInput.value.trim() : @json($anggota->nrp);
         const jenisPresensi = document.querySelector('input[name="jenis_presensi"]:checked')?.value;
         const lat = document.getElementById('latitude').value;
         const lng = document.getElementById('longitude').value;
@@ -1073,7 +1073,7 @@
                 return;
             }
 
-            const vapidPublicKey = "{{ config('presensi.vapid.public_key') }}";
+            const vapidPublicKey = @json(config('presensi.vapid.public_key'));
             if (!vapidPublicKey) {
                 statusInfo.className = 'text-warning small mt-2 d-block';
                 statusInfo.textContent = 'Kunci VAPID belum dikonfigurasi di server.';

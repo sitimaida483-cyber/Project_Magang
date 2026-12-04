@@ -3,6 +3,8 @@
 @section('title', 'Pengajuan Surat Keterangan')
 
 @section('content')
+@php($jenisTerpilih = old('jenis_keterangan', 'izin'))
+
 <!-- Header Halaman -->
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
     <div>
@@ -10,7 +12,7 @@
         <div class="subtitle-navy mb-0">Presensi Digital Bidtik Polda Kalimantan Selatan</div>
     </div>
     <div>
-        <button type="button" class="btn btn-primary fw-bold" onclick="bukaModalPengajuan('izin', 'Izin', 'Keperluan dinas / pribadi penting', 'bi-file-earmark-text', '#254BD6')">
+        <button type="button" class="btn btn-primary fw-bold" id="btnBuatPengajuan">
             Buat Pengajuan Baru
         </button>
     </div>
@@ -49,14 +51,17 @@
     <div class="row row-cols-2 row-cols-sm-2 row-cols-md-4 g-3">
         @foreach($kategoriMeta as $key => $meta)
             <div class="col">
-                <div class="card np-card p-3 mb-0 h-100 text-decoration-none" role="button"
-                     onclick="bukaModalPengajuan('{{ $meta['key'] }}', '{{ $meta['nama'] }}', '{{ $meta['deskripsi'] }}', 'bi-file-earmark-text', '#254BD6')"
-                     style="cursor: pointer; min-height: 90px; display: flex; flex-direction: column; justify-content: center;">
+                <button type="button"
+                        class="card np-card surat-category-button p-3 mb-0 h-100 text-decoration-none {{ $jenisTerpilih === $meta['key'] ? 'is-selected' : '' }}"
+                        data-jenis-keterangan="{{ $meta['key'] }}"
+                        data-nama-kategori="{{ $meta['nama'] }}"
+                        aria-pressed="{{ $jenisTerpilih === $meta['key'] ? 'true' : 'false' }}"
+                        style="min-height: 90px; display: flex; flex-direction: column; justify-content: center;">
                     <div class="d-flex align-items-center gap-3">
-                        <i class="bi bi-file-earmark-text fs-4 text-muted"></i>
+                        <i class="bi {{ $meta['ikon'] }} fs-4 text-muted"></i>
                         <span class="fw-bold text-dark fs-6">{{ $meta['nama'] }}</span>
                     </div>
-                </div>
+                </button>
             </div>
         @endforeach
     </div>
@@ -245,7 +250,7 @@
 
             <form action="{{ route('anggota.surat.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="jenis_keterangan" id="modalJenisKeteranganInput" value="izin">
+                <input type="hidden" name="jenis_keterangan" id="modalJenisKeteranganInput" value="{{ $jenisTerpilih }}">
 
                 <div class="modal-body p-4">
                     <!-- Kategori Terpilih -->
@@ -261,14 +266,14 @@
                                 Tanggal Mulai *
                             </label>
                             <input type="date" class="form-control" 
-                                   id="modal_tanggal_mulai" name="tanggal_mulai" value="{{ date('Y-m-d') }}" required>
+                                   id="modal_tanggal_mulai" name="tanggal_mulai" value="{{ old('tanggal_mulai', date('Y-m-d')) }}" required>
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="modal_tanggal_selesai" class="form-label">
                                 Tanggal Selesai *
                             </label>
                             <input type="date" class="form-control" 
-                                   id="modal_tanggal_selesai" name="tanggal_selesai" value="{{ date('Y-m-d') }}" required>
+                                   id="modal_tanggal_selesai" name="tanggal_selesai" value="{{ old('tanggal_selesai', date('Y-m-d')) }}" required>
                         </div>
                     </div>
 
@@ -277,8 +282,8 @@
                         <label for="modal_keterangan" class="form-label">
                             Uraian Keterangan / Alasan *
                         </label>
-                        <textarea name="keterangan" id="modal_keterangan" rows="3" class="form-control" 
-                                  placeholder="Melaksanakan tugas kedinasan sesuai surat perintah." required></textarea>
+                        <textarea name="keterangan" id="modal_keterangan" rows="3" class="form-control"
+                                  placeholder="Melaksanakan tugas kedinasan sesuai surat perintah." required>{{ old('keterangan') }}</textarea>
                     </div>
 
                     <!-- Berkas Surat Lampiran PDF -->
@@ -337,19 +342,6 @@
 
 @push('scripts')
 <script>
-    function bukaModalPengajuan(key, nama, deskripsi, ikon, warna) {
-        document.getElementById('modalJenisKeteranganInput').value = key;
-        document.getElementById('modalHeaderTitleKategori').innerText = nama;
-        document.getElementById('modalBannerNama').innerText = nama;
-
-        const fileInput = document.getElementById('modal_file_surat');
-        if (fileInput) fileInput.value = '';
-        
-        const modalEl = document.getElementById('modalPengajuanSurat');
-        const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-        modal.show();
-    }
-
     function konfirmasiBatalSurat(idPengajuan, labelJenis, periode) {
         const formEl = document.getElementById('formBatalSurat');
         if (formEl) {
@@ -363,5 +355,60 @@
         const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
         modal.show();
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const categoryButtons = Array.from(document.querySelectorAll('.surat-category-button'));
+        const categoryInput = document.getElementById('modalJenisKeteranganInput');
+        const modalElement = document.getElementById('modalPengajuanSurat');
+        const createButton = document.getElementById('btnBuatPengajuan');
+
+        function selectCategory(button) {
+            categoryButtons.forEach(function (categoryButton) {
+                const isSelected = categoryButton === button;
+                categoryButton.classList.toggle('is-selected', isSelected);
+                categoryButton.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            categoryInput.value = button.dataset.jenisKeterangan;
+            document.getElementById('modalHeaderTitleKategori').innerText = button.dataset.namaKategori;
+            document.getElementById('modalBannerNama').innerText = button.dataset.namaKategori;
+        }
+
+        function openForm() {
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+
+        categoryButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                selectCategory(button);
+                openForm();
+            });
+        });
+
+        createButton.addEventListener('click', function () {
+            const selectedButton = categoryButtons.find(function (button) {
+                return button.dataset.jenisKeterangan === categoryInput.value;
+            }) || categoryButtons[0];
+
+            if (selectedButton) {
+                selectCategory(selectedButton);
+            }
+
+            openForm();
+        });
+
+        const selectedButton = categoryButtons.find(function (button) {
+            return button.dataset.jenisKeterangan === categoryInput.value;
+        });
+
+        if (selectedButton) {
+            selectCategory(selectedButton);
+        }
+
+        const hasValidationErrors = @json($errors->any());
+        if (hasValidationErrors) {
+            openForm();
+        }
+    });
 </script>
 @endpush
