@@ -3,6 +3,30 @@
 @section('title', 'Rekapitulasi Absensi')
 
 @section('content')
+@php
+    $presensiStatContext = request()->only(['tanggal_mulai', 'tanggal_selesai', 'id_anggota']);
+    $semuaRekamanAktif = !request()->filled('jenis_presensi')
+        && !request()->filled('status_kehadiran')
+        && !request()->filled('jenis_keterangan')
+        && !request()->filled('status_anomali');
+    $filterMasukAktif = request('jenis_presensi') === 'masuk'
+        && !request()->filled('status_kehadiran')
+        && !request()->filled('jenis_keterangan')
+        && !request()->filled('status_anomali');
+    $filterPulangAktif = request('jenis_presensi') === 'pulang'
+        && !request()->filled('status_kehadiran')
+        && !request()->filled('jenis_keterangan')
+        && !request()->filled('status_anomali');
+    $filterTerlambatAktif = request('status_kehadiran') === 'terlambat'
+        && !request()->filled('jenis_presensi')
+        && !request()->filled('jenis_keterangan')
+        && !request()->filled('status_anomali');
+    $filterAnomaliAktif = request('status_anomali') === 'perlu_ditinjau'
+        && !request()->filled('jenis_presensi')
+        && !request()->filled('status_kehadiran')
+        && !request()->filled('jenis_keterangan');
+@endphp
+
 <div class="mb-4">
     <h1 class="h1-navy">Rekapitulasi Absensi</h1>
     <div class="subtitle-navy">Presensi Digital Bidtik Polda Kalimantan Selatan</div>
@@ -11,34 +35,44 @@
 <!-- 5 Stat Cards -->
 <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
     <div class="col">
-        <div class="np-stat-card">
+        <a href="{{ route('admin.presensi.index', $presensiStatContext) }}"
+           class="np-stat-card np-stat-card-action {{ $semuaRekamanAktif ? 'is-selected' : '' }}"
+           @if($semuaRekamanAktif) aria-current="page" @endif>
             <span class="np-stat-label">Total Rekaman</span>
             <span class="np-stat-value text-primary">{{ $totalPresensi }}</span>
-        </div>
+        </a>
     </div>
     <div class="col">
-        <div class="np-stat-card">
+        <a href="{{ route('admin.presensi.index', array_merge($presensiStatContext, ['jenis_presensi' => 'masuk'])) }}"
+           class="np-stat-card np-stat-card-action {{ $filterMasukAktif ? 'is-selected' : '' }}"
+           @if($filterMasukAktif) aria-current="page" @endif>
             <span class="np-stat-label">Masuk</span>
             <span class="np-stat-value text-primary">{{ $totalMasuk }}</span>
-        </div>
+        </a>
     </div>
     <div class="col">
-        <div class="np-stat-card">
+        <a href="{{ route('admin.presensi.index', array_merge($presensiStatContext, ['jenis_presensi' => 'pulang'])) }}"
+           class="np-stat-card np-stat-card-action {{ $filterPulangAktif ? 'is-selected' : '' }}"
+           @if($filterPulangAktif) aria-current="page" @endif>
             <span class="np-stat-label">Pulang</span>
             <span class="np-stat-value text-primary">{{ $totalPulang }}</span>
-        </div>
+        </a>
     </div>
     <div class="col">
-        <div class="np-stat-card">
+        <a href="{{ route('admin.presensi.index', array_merge($presensiStatContext, ['status_kehadiran' => 'terlambat'])) }}"
+           class="np-stat-card np-stat-card-action {{ $filterTerlambatAktif ? 'is-selected' : '' }}"
+           @if($filterTerlambatAktif) aria-current="page" @endif>
             <span class="np-stat-label">Terlambat</span>
             <span class="np-stat-value text-primary">{{ $totalTerlambat }}</span>
-        </div>
+        </a>
     </div>
     <div class="col col-12 col-sm-6 col-md-4 col-xl">
-        <div class="np-stat-card">
+        <a href="{{ route('admin.presensi.index', array_merge($presensiStatContext, ['status_anomali' => 'perlu_ditinjau'])) }}"
+           class="np-stat-card np-stat-card-action {{ $filterAnomaliAktif ? 'is-selected' : '' }}"
+           @if($filterAnomaliAktif) aria-current="page" @endif>
             <span class="np-stat-label">Perlu Ditinjau</span>
             <span class="np-stat-value text-warning">{{ $totalPerluDitinjau ?? 0 }}</span>
-        </div>
+        </a>
     </div>
 </div>
 

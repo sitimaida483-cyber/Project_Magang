@@ -208,6 +208,27 @@ body[data-design="A"] .np-stat-card {
     transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
+body[data-design="A"] .np-stat-card-action {
+    color: inherit;
+    text-decoration: none;
+}
+
+body[data-design="A"] .np-stat-card-action:hover {
+    border-color: #93B4FF;
+    transform: translateY(-1px);
+}
+
+body[data-design="A"] .np-stat-card-action.is-selected {
+    border: 2px solid var(--np-primary);
+    background-color: var(--np-soft);
+    box-shadow: 0 0 0 2px rgba(37, 75, 214, 0.12);
+}
+
+body[data-design="A"] .np-stat-card-action:focus-visible {
+    outline: 3px solid rgba(37, 75, 214, 0.35);
+    outline-offset: 2px;
+}
+
 @media (min-width: 1200px) {
     body[data-design="A"] .np-stat-card {
         padding: 22px 26px;
